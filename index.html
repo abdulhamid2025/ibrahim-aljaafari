@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وكالة إبراهيم الجعفري</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #002970;
+            --secondary-color: #171a32;
+            --accent-color: #900005;
+            --light-color: #f5f7fa;
+            --dark-color: #1a1a1a;
+            --text-color: #333;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --gold-color: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* تأثيرات الأغصان والأوراق */
+        .qat-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+        }
+
+        .qat-leaf {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 C70,10 85,25 85,45 C85,65 70,80 50,80 C30,80 15,65 15,45 C15,25 30,10 50,10 Z" fill="%23002970" /></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .leaf-1 { top: 15%; left: 8%; transform: rotate(15deg); }
+        .leaf-2 { top: 25%; right: 12%; transform: rotate(-25deg); }
+        .leaf-3 { bottom: 20%; left: 10%; transform: rotate(40deg); }
+        .leaf-4 { bottom: 30%; right: 8%; transform: rotate(-10deg); }
+
+        /* زر الرجوع */
+        .back-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--secondary-color);
+            transform: translateX(-5px);
+        }
+
+        /* نافذة الترحيب */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .welcome-modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalAppear 0.5s ease;
+        }
+
+        @keyframes modalAppear {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--gold-color);
+        }
+
+        .welcome-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .date-time {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .date, .time {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .day-name {
+            font-weight: bold;
+            color: var(--gold-color);
+            margin-bottom: 10px;
+        }
+
+        .security-note {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .security-note i {
+            color: var(--gold-color);
+            margin-left: 5px;
+        }
+
+        /* رأس التطبيق */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 12px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-btn {
+            font-size: 1.3rem;
+        }
+
+        /* القائمة الجانبية */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            color: white;
+            z-index: 1100;
+            transition: var(--transition);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+
+        .side-menu.active {
+            right: 0;
+        }
+
+        .menu-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .menu-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .menu-items {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            padding-right: 25px;
+        }
+
+        .menu-item i {
+            font-size: 1.1rem;
+            width: 25px;
+            text-align: center;
+            color: var(--gold-color);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1050;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* المحتوى الرئيسي */
+        main {
+            padding-bottom: 70px;
+        }
+
+        /* السلايدر */
+        .slider {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 0 0 15px 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .slides {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .slide {
+            width: 50%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 12px;
+        }
+
+        .slide-title {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .slide-desc {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* شريط المعلومات */
+        .info-bar {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 10px 15px;
+            margin: 12px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            height: 50px;
+        }
+
+        .info-slider {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.5s ease;
+        }
+
+        .info-item {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .info-item i {
+            margin-left: 8px;
+            color: var(--gold-color);
+        }
+
+        /* الأقسام الرئيسية - شبكي */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 12px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid #eaeaea;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100px;
+        }
+
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .section-card:hover .section-icon {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, var(--accent-color), var(--gold-color));
+        }
+
+        .section-title {
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        /* القائمة السفلية */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .nav-icon {
+            font-size: 1.1rem;
+        }
+
+        .nav-text {
+            font-size: 0.65rem;
+        }
+
+        .center-nav {
+            position: relative;
+            top: -15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .center-nav:hover {
+            transform: scale(1.1);
+        }
+
+        /* محتوى الصفحات */
+        .page {
+            display: none;
+            padding: 15px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+        }
+
+        /* معرض الصور */
+        .gallery-container {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .gallery-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .gallery-info {
+            padding: 10px;
+        }
+
+        .gallery-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .gallery-desc {
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .gallery-price {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+
+        .gallery-type {
+            background: var(--primary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* صفحة الإشعارات */
+        .notifications-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .notification-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 12px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item:hover {
+            background: #f9f9f9;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .notification-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .notification-time {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* صفحة المسابقات */
+        .contest-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .contest-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .contest-prize {
+            background: linear-gradient(135deg, var(--accent-color), var(--gold-color));
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .contest-steps {
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .contest-step {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-right: 3px solid var(--primary-color);
+        }
+
+        /* مساعد الذكي */
+        .assistant-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .assistant-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .assistant-messages {
+            height: 300px;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: #f0f0f0;
+            border-top-right-radius: 5px;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-top-left-radius: 5px;
+        }
+
+        .assistant-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+            gap: 10px;
+        }
+
+        .assistant-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* صفحة العملاء */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .client-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .client-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .client-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .client-info {
+            padding: 12px;
+        }
+
+        .client-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .client-note {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* نماذج الحجز والتواصل */
+        .form-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(144, 0, 5, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .payment-options, .qat-type-options {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-option, .qat-type-option {
+            flex: 1;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .payment-radio, .qat-type-radio {
+            display: none;
+        }
+
+        .payment-label, .qat-type-label {
+            display: block;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-radio:checked + .payment-label,
+        .qat-type-radio:checked + .qat-type-label {
+            border-color: var(--primary-color);
+            background: rgba(0, 41, 112, 0.1);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, var(--accent-color), var(--gold-color));
+        }
+
+        /* صفحة المطور */
+        .developer-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .developer-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .developer-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .developer-bio {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .contact-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-btn.primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .contact-btn.secondary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* صفحة من نحن */
+        .about-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .about-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid var(--primary-color);
+        }
+
+        .about-text {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        /* صفحة قات اليوم */
+        .qat-today-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .qat-today-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .qat-type-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* التجاوبية */
+        @media (max-width: 768px) {
+            .sections-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sections-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-card {
+                height: 90px;
+                padding: 12px 5px;
+            }
+            
+            .section-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثيرات الأغصان والأوراق -->
+    <div class="qat-effects">
+        <div class="qat-leaf leaf-1"></div>
+        <div class="qat-leaf leaf-2"></div>
+        <div class="qat-leaf leaf-3"></div>
+        <div class="qat-leaf leaf-4"></div>
+    </div>
+
+    <!-- نافذة الترحيب -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="welcome-content">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="welcome-title">مرحباً بكم في وكالة إبراهيم الجعفري</h2>
+            <p class="welcome-text">نرحب بكم في تطبيق وكالتنا المتميزة لتجربة تسوق فريدة لأجود أنواع القات</p>
+            
+            <div class="date-time">
+                <div class="day-name" id="dayName">--</div>
+                <div class="date">
+                    <span>التاريخ الميلادي:</span>
+                    <span id="gregorianDate">--/--/----</span>
+                </div>
+                <div class="date">
+                    <span>التاريخ الهجري:</span>
+                    <span id="hijriDate">--/--/----</span>
+                </div>
+                <div class="time">
+                    <span>الوقت:</span>
+                    <span id="currentTime">--:--:--</span>
+                </div>
+            </div>
+            
+            <div class="security-note">
+                <i class="fas fa-shield-alt"></i>
+                <span>التطبيق لا يحتاج إلى أي أذونات ولا يمكنه الوصول إلى خصوصية هاتفك</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- رأس التطبيق -->
+    <header>
+        <div class="header-content">
+            <button class="icon-btn menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <h1>وكالة إبراهيم الجعفري</h1>
+            </div>
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" id="notificationBtn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn" id="callBtn">
+                <i class="fas fa-phone"></i>
+            </button>
+            <button class="icon-btn" id="homeBtn">
+                <i class="fas fa-home"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية -->
+    <div class="side-menu" id="sideMenu">
+        <div class="menu-header">
+            <div class="menu-logo">
+                <span>القائمة</span>
+            </div>
+            <button class="close-btn" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="menu-items">
+            <div class="menu-item" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="menu-item" data-page="clients">
+                <i class="fas fa-users"></i>
+                <span>العملاء</span>
+            </div>
+            <div class="menu-item" data-page="qat-today">
+                <i class="fas fa-leaf"></i>
+                <span>قات اليوم</span>
+            </div>
+            <div class="menu-item" data-page="book-qat">
+                <i class="fas fa-shopping-cart"></i>
+                <span>احجز قاتك</span>
+            </div>
+            <div class="menu-item" data-page="gallery">
+                <i class="fas fa-images"></i>
+                <span>معرض صور القات</span>
+            </div>
+            <div class="menu-item" data-page="admin-chat">
+                <i class="fas fa-comments"></i>
+                <span>الدردشة مع الإدارة</span>
+            </div>
+            <div class="menu-item" data-page="contests">
+                <i class="fas fa-trophy"></i>
+                <span>مسابقات أربح معنا</span>
+            </div>
+            <div class="menu-item" data-page="assistant">
+                <i class="fas fa-robot"></i>
+                <span>المساعد الذكي</span>
+            </div>
+            <div class="menu-item" data-page="notifications">
+                <i class="fas fa-bell"></i>
+                <span>الإشعارات</span>
+            </div>
+            <div class="menu-item" data-page="contact">
+                <i class="fas fa-envelope"></i>
+                <span>تواصل معنا</span>
+            </div>
+            <div class="menu-item" data-page="about">
+                <i class="fas fa-info-circle"></i>
+                <span>من نحن</span>
+            </div>
+            <div class="menu-item" data-page="developer">
+                <i class="fas fa-code"></i>
+                <span>المطور</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- طبقة التعتيم -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <!-- الصفحة الرئيسية -->
+        <div class="page active" id="home">
+            <!-- السلايدر -->
+            <div class="slider">
+                <div class="slides">
+                    <div class="slide" style="background-image: url('https://up6.cc/2025/10/176132818431671.jpg')">
+                        <div class="slide-content">
+                            <h3 class="slide-title">أجود أنواع القات</h3>
+                            <p class="slide-desc">نقدم لكم أجود أنواع القات من مصادر موثوقة</p>
+                        </div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://up6.cc/2025/10/176132818431671.jpg')">
+                        <div class="slide-content">
+                            <h3 class="slide-title">عروض خاصة</h3>
+                            <p class="slide-desc">استفد من عروضنا الحصرية للعملاء الجدد</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-dots">
+                    <div class="dot active" data-slide="0"></div>
+                    <div class="dot" data-slide="1"></div>
+                </div>
+            </div>
+
+            <!-- شريط المعلومات -->
+            <div class="info-bar">
+                <div class="info-slider" id="infoSlider">
+                    <div class="info-item">
+                        <i class="fas fa-gift"></i>
+                        <span>خصم 15% على الطلبات الجديدة هذا الأسبوع</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>توصيل مجاني للطلبات فوق 10,000 ريال</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-star"></i>
+                        <span>جودة مضمونة وضمان استرجاع خلال 24 ساعة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأقسام الرئيسية -->
+            <div class="sections-grid">
+                <div class="section-card" data-page="qat-today">
+                    <div class="section-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="section-title">قات اليوم</div>
+                </div>
+                <div class="section-card" data-page="gallery">
+                    <div class="section-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="section-title">معرض الصور</div>
+                </div>
+                <div class="section-card" data-page="clients">
+                    <div class="section-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="section-title">عملاؤنا</div>
+                </div>
+                <div class="section-card" data-page="book-qat">
+                    <div class="section-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="section-title">احجز قاتك</div>
+                </div>
+                <div class="section-card" data-page="admin-chat">
+                    <div class="section-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="section-title">دردشة الإدارة</div>
+                </div>
+                <div class="section-card" data-page="contests">
+                    <div class="section-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="section-title">مسابقات</div>
+                </div>
+                <div class="section-card" data-page="assistant">
+                    <div class="section-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="section-title">المساعد</div>
+                </div>
+                <div class="section-card" data-page="notifications">
+                    <div class="section-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="section-title">الإشعارات</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة قات اليوم -->
+        <div class="page" id="qat-today">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">قات اليوم</h2>
+            <div class="qat-today-card">
+                <img src="https://up6.cc/2025/10/176132818431671.jpg" alt="قات اليوم" class="qat-today-img">
+                <div class="qat-type-badge">التوعري</div>
+                <h3 style="color: var(--primary-color); margin-bottom: 10px;">قات توعري ممتاز</h3>
+                <p style="line-height: 1.6; margin-bottom: 15px;">قات توعري طازج ومميز، يتميز بالنضارة والجودة العالية. مناسب للجلسات اليومية والمناسبات الخاصة.</p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: bold; color: var(--secondary-color);">السعر: 6,500 ريال</span>
+                    <button class="btn" style="width: auto; padding: 10px 20px;" onclick="showPage('book-qat')">اطلب الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة احجز قاتك -->
+        <div class="page" id="book-qat">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">احجز قاتك</h2>
+            <div class="form-container">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المحافظة</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المدينة</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اختر نوع القات</label>
+                        <div class="qat-type-options">
+                            <div class="qat-type-option">
+                                <input type="radio" id="tawri" name="qat-type" class="qat-type-radio" checked>
+                                <label for="tawri" class="qat-type-label">التوعري</label>
+                            </div>
+                            <div class="qat-type-option">
+                                <input type="radio" id="harubi" name="qat-type" class="qat-type-radio">
+                                <label for="harubi" class="qat-type-label">الهروبي</label>
+                            </div>
+                            <div class="qat-type-option">
+                                <input type="radio" id="atifi" name="qat-type" class="qat-type-radio">
+                                <label for="atifi" class="qat-type-label">العاطفي</label>
+                            </div>
+                            <div class="qat-type-option">
+                                <input type="radio" id="sahami" name="qat-type" class="qat-type-radio">
+                                <label for="sahami" class="qat-type-label">السهمي</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اختر طريقة الدفع</label>
+                        <div class="payment-options">
+                            <div class="payment-option">
+                                <input type="radio" id="cash" name="payment" class="payment-radio" checked>
+                                <label for="cash" class="payment-label">نقدي عند التسليم</label>
+                            </div>
+                            <div class="payment-option">
+                                <input type="radio" id="digital" name="payment" class="payment-radio">
+                                <label for="digital" class="payment-label">محفظة إلكترونية</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">قيمة القات</label>
+                        <input type="number" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ملاحظات</label>
+                        <textarea class="form-textarea"></textarea>
+                    </div>
+                    <button type="button" class="btn" id="bookBtn">احجز الآن</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- صفحة معرض الصور -->
+        <div class="page" id="gallery">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">معرض صور القات</h2>
+            <div class="gallery-container">
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://up6.cc/2025/10/176132818431671.jpg" alt="قات توعري" class="gallery-img">
+                        <div class="gallery-info">
+                            <div class="gallery-title">قات توعري ممتاز</div>
+                            <div class="gallery-type">التوعري</div>
+                            <div class="gallery-desc">قات توعري طازج ومميز، يتميز بالنضارة والجودة العالية</div>
+                            <div class="gallery-price">6,500 ريال</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://up6.cc/2025/10/176132818431671.jpg" alt="قات هروبي" class="gallery-img">
+                        <div class="gallery-info">
+                            <div class="gallery-title">قات هروبي فاخر</div>
+                            <div class="gallery-type">الهروبي</div>
+                            <div class="gallery-desc">قات هروبي عالي الجودة، مثالي للمناسبات الخاصة</div>
+                            <div class="gallery-price">7,500 ريال</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1579532536935-619928decd08?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="قات عاطفي" class="gallery-img">
+                        <div class="gallery-info">
+                            <div class="gallery-title">قات عاطفي مميز</div>
+                            <div class="gallery-type">العاطفي</div>
+                            <div class="gallery-desc">قات عاطفي طازج، يناسب الذوق الرفيع والعائلات</div>
+                            <div class="gallery-price">5,800 ريال</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="قات سهمي" class="gallery-img">
+                        <div class="gallery-info">
+                            <div class="gallery-title">قات سهمي فاخر</div>
+                            <div class="gallery-type">السهمي</div>
+                            <div class="gallery-desc">قات سهمي متميز، من أفضل المزارع في المنطقة</div>
+                            <div class="gallery-price">8,000 ريال</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة العملاء -->
+        <div class="page" id="clients">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">آراء العملاء</h2>
+            <div class="clients-grid">
+                <div class="client-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="العميل" class="client-img">
+                    <div class="client-info">
+                        <h3 class="client-name">أحمد محمد</h3>
+                        <p class="client-note">جودة القات ممتازة والتوصيل سريع، أنصح بالتعامل مع الوكالة. القات التوعري كان رائعاً!</p>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="العميل" class="client-img">
+                    <div class="client-info">
+                        <h3 class="client-name">سالم علي</h3>
+                        <p class="client-note">اشتريت القات الهروبي وكان ممتازاً جداً. الأسعار مناسبة والجودة عالية.</p>
+                    </div>
+                </div>
+                <div class="client-card">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="العميل" class="client-img">
+                    <div class="client-info">
+                        <h3 class="client-name">خالد إبراهيم</h3>
+                        <p class="client-note">خدمة عملاء ممتازة وأنواع القات متنوعة. أفضلت القات السهمي شخصياً.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة المسابقات -->
+        <div class="page" id="contests">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">مسابقات أربح معنا</h2>
+            <div class="contest-container">
+                <h3 class="contest-title">🎉 مسابقة العملاء الدائمين 🎉</h3>
+                <div class="contest-prize">
+                    الجوائز: 10,000 ريال + هدايا قيمة
+                </div>
+                <div class="contest-steps">
+                    <h4>طريقة المشاركة:</h4>
+                    <div class="contest-step">1. قم بشراء أي نوع من القات من الوكالة</div>
+                    <div class="contest-step">2. شارك صورة المنتج على وسائل التواصل</div>
+                    <div class="contest-step">3. أرسل رقم الفاتورة إلى الرقم 775333873</div>
+                    <div class="contest-step">4. سيتم السحب على الفائزين نهاية كل شهر</div>
+                </div>
+                <button class="send-btn" style="width: 200px; margin: 20px auto; border-radius: 25px;">
+                    <i class="fas fa-trophy"></i> شارك الآن
+                </button>
+            </div>
+        </div>
+
+        <!-- صفحة المساعد الذكي -->
+        <div class="page" id="assistant">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">المساعد الذكي</h2>
+            <div class="assistant-container">
+                <div class="assistant-header">
+                    <h3><i class="fas fa-robot"></i> مساعد وكالة إبراهيم الجعفري</h3>
+                    <p>ايش تشتي من قات اليوم-أستفسر عن قات اليوم وأسعاره؟</p>
+                </div>
+                <div class="assistant-messages" id="assistantMessages">
+                    <div class="message bot">
+                        مرحباً! أنا مساعد وكالة إبراهيم الجعفري. يمكنني مساعدتك في:
+                        <br>• معلومات عن أنواع القات (التوعري، الهروبي، العاطفي، السهمي)
+                        <br>• الأسعار والعروض
+                        <br>• طرق الشراء والتوصيل
+                        <br>• المسابقات والعروض
+                    </div>
+                </div>
+                <div class="assistant-input">
+                    <input type="text" id="assistantInput" placeholder="اكتب سؤالك هنا...">
+                    <button class="send-btn" id="sendAssistant">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة الإشعارات -->
+        <div class="page" id="notifications">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">الإشعارات</h2>
+            <div class="notifications-container">
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">عرض خاص</div>
+                        <div class="notification-desc">خصم 15% على جميع أنواع القات لهذا الأسبوع فقط</div>
+                        <div class="notification-time">منذ ساعة</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">توصيل مجاني</div>
+                        <div class="notification-desc">توصيل مجاني للطلبات فوق 10,000 ريال في جميع المدن</div>
+                        <div class="notification-time">منذ يومين</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">مسابقة جديدة</div>
+                        <div class="notification-desc">شارك في مسابتنا الجديدة واربح هدايا قيمة</div>
+                        <div class="notification-time">منذ 3 أيام</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة تواصل معنا -->
+        <div class="page" id="contact">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">تواصل معنا</h2>
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المحافظة</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المدينة</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">العنوان</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الرسالة</label>
+                        <textarea class="form-textarea" required></textarea>
+                    </div>
+                    <button type="button" class="btn" id="contactBtn">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- صفحة من نحن -->
+        <div class="page" id="about">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">من نحن</h2>
+            <div class="about-container">
+                <img src="https://up6.cc/2025/10/176132879853591.png">
+                <p class="about-text">
+                    وكالة إبراهيم الجعفري هي وكالة رائدة في مجال توريد وبيع أجود أنواع القات. نحن نعمل في هذا المجال منذ أكثر من 10 سنوات، ونفتخر بتقديم أفضل المنتجات لعملائنا الكرام.
+                    <br><br>
+                    نحرص على توفير القات الطازج والعالي الجودة من مصادر موثوقة، مع الالتزام بمعايير الجودة والنظافة. فريقنا من المحترفين يعمل على تقديم أفضل خدمة عملاء وضمان رضاكم التام.
+                    <br><br>
+                    نقدم أنواعاً متعددة من القات تشمل: التوعري، الهروبي، العاطفي، والسهمي. كل نوع يتميز بمواصفات خاصة وجودة مضمونة.
+                </p>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/775333873" class="contact-btn primary">واتساب</a>
+                    <a href="tel:775333873" class="contact-btn secondary">اتصال</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة المطور -->
+        <div class="page" id="developer">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">المطور</h2>
+            <div class="developer-card">
+                <img src="https://up6.cc/2025/10/176132879873052.jpg" alt="المطور" class="developer-img">
+                <h3 class="developer-name">مطور التطبيق /عبدالحميد داوؤد</h3>
+                <p class="developer-bio">
+                    مطور تطبيقات ويب ومواقع إلكترونية محترف، متخصص في إنشاء تطبيقات متجاوبة واحترافية تلبي احتياجات العملاء. أمتلك خبرة واسعة في مجال البرمجة وتصميم الواجهات.
+                </p>
+                <div class="contact-buttons">
+                    <a href="https://wa.me/778215553" class="contact-btn primary">واتساب</a>
+                    <a href="tel:778215553" class="contact-btn secondary">اتصال</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة الدردشة مع الإدارة -->
+        <div class="page" id="admin-chat">
+            <button class="back-btn" onclick="showPage('home')">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </button>
+            <h2 class="page-title">الدردشة مع الإدارة</h2>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <i class="fas fa-user-tie"></i>
+                    <div>
+                        <div>إدارة وكالة إبراهيم الجعفري</div>
+                        <div class="agent-status">
+                            <div class="status-dot"></div>
+                            <span>متصل الآن</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="adminChatMessages">
+                    <div class="message received">
+                        <div>مرحباً بك في دردشة إدارة وكالة إبراهيم الجعفري</div>
+                        <div class="message-time">10:00 ص</div>
+                    </div>
+                    <div class="message received">
+                        <div>كيف يمكنني مساعدتك اليوم؟</div>
+                        <div class="message-time">10:01 ص</div>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="adminMessageInput" placeholder="اكتب رسالتك هنا...">
+                    <button class="send-btn" id="sendAdminMessage">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- القائمة السفلية -->
+    <div class="bottom-nav">
+        <div class="nav-item" data-page="gallery">
+            <div class="nav-icon">
+                <i class="fas fa-images"></i>
+            </div>
+            <div class="nav-text">المعرض</div>
+        </div>
+        <div class="nav-item" data-page="admin-chat">
+            <div class="nav-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <div class="nav-text">الدردشة</div>
+        </div>
+        <div class="nav-item center-nav active" data-page="book-qat">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <div class="nav-item" data-page="contests">
+            <div class="nav-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="nav-text">المسابقات</div>
+        </div>
+        <div class="nav-item" data-page="developer">
+            <div class="nav-icon">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="nav-text">المطور</div>
+        </div>
+    </div>
+
+    <script>
+        // إصلاح الأخطاء - نافذة الترحيب
+        const welcomeModal = document.getElementById('welcomeModal');
+        const closeModal = document.getElementById('closeModal');
+
+        closeModal.addEventListener('click', () => {
+            welcomeModal.classList.add('hidden');
+        });
+
+        setTimeout(() => {
+            welcomeModal.classList.add('hidden');
+        }, 10000);
+
+        // تحديث التاريخ والوقت بشكل صحيح
+        function updateDateTime() {
+            const now = new Date();
+            const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const dayName = days[now.getDay()];
+            
+            // التاريخ الميلادي
+            const gregorianDate = now.toLocaleDateString('ar-EG');
+            document.getElementById('gregorianDate').textContent = gregorianDate;
+            
+            // اسم اليوم
+            document.getElementById('dayName').textContent = dayName;
+            
+            // الوقت
+            const time = now.toLocaleTimeString('ar-EG');
+            document.getElementById('currentTime').textContent = time;
+            
+            // التاريخ الهجري (محاكاة)
+            const hijriDate = now.toLocaleDateString('ar-SA', { calendar: 'islamic' });
+            document.getElementById('hijriDate').textContent = hijriDate;
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // شريط المعلومات المنزلق
+        const infoSlider = document.getElementById('infoSlider');
+        let currentInfo = 0;
+        setInterval(() => {
+            currentInfo = (currentInfo + 1) % 3;
+            infoSlider.style.transform = `translateY(-${currentInfo * 50}px)`;
+        }, 4000);
+
+        // التحكم في القائمة والتنقل
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('overlay');
+
+        menuBtn.addEventListener('click', () => {
+            sideMenu.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // نظام التنقل
+        const pages = document.querySelectorAll('.page');
+        const navItems = document.querySelectorAll('.nav-item, .menu-item, .section-card');
+
+        function showPage(pageId) {
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            navItems.forEach(item => item.classList.remove('active'));
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        navItems.forEach(item => {
+            if (item.dataset.page) {
+                item.addEventListener('click', () => {
+                    showPage(item.dataset.page);
+                    if (item.classList.contains('nav-item')) {
+                        navItems.forEach(nav => {
+                            if (nav.classList.contains('nav-item')) {
+                                nav.classList.remove('active');
+                            }
+                        });
+                        item.classList.add('active');
+                    }
+                });
+            }
+        });
+
+        // الأزرار في الرأس
+        document.getElementById('homeBtn').addEventListener('click', () => showPage('home'));
+        document.getElementById('notificationBtn').addEventListener('click', () => showPage('notifications'));
+        document.getElementById('callBtn').addEventListener('click', () => window.open('tel:775333873'));
+
+        // السلايدر
+        const slides = document.querySelector('.slides');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+
+        function goToSlide(slideIndex) {
+            slides.style.transform = `translateX(-${slideIndex * 50}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[slideIndex].classList.add('active');
+            currentSlide = slideIndex;
+        }
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.slide)));
+        });
+
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % dots.length;
+            goToSlide(currentSlide);
+        }, 5000);
+
+        // المساعد الذكي المتطور
+        const assistantInput = document.getElementById('assistantInput');
+        const sendAssistant = document.getElementById('sendAssistant');
+        const assistantMessages = document.getElementById('assistantMessages');
+
+        const responses = {
+            'مرحبا': 'مرحباً بك! كيف يمكنني مساعدتك اليوم؟',
+            'السلام عليكم': 'وعليكم السلام ورحمة الله وبركاته! أهلاً وسهلاً بك في وكالة إبراهيم الجعفري.',
+            'انواع القات': 'نوفر عدة أنواع من القات: التوعري، الهروبي، العاطفي، والسهمي. كل نوع له مميزاته وأسعاره.',
+            'توعري': 'التوعري: سعره 6,500 ريال، يتميز بالنضارة والجودة العالية، مناسب للجلسات اليومية.',
+            'هروبي': 'الهروبي: سعره 7,500 ريال، عالي الجودة ومثالي للمناسبات الخاصة.',
+            'عاطفي': 'العاطفي: سعره 5,800 ريال، طازج ويناسب الذوق الرفيع والعائلات.',
+            'سهمي': 'السهمي: سعره 8,000 ريال، متميز ومن أفضل المزارع في المنطقة.',
+            'اسعار': 'أسعارنا تبدأ من 5,800 ريال للعاطفي وتصل إلى 8,000 ريال للسهمي حسب النوع والجودة.',
+            'توصيل': 'نوفر خدمة التوصيل لجميع المدن، ومجاني للطلبات فوق 10,000 ريال.',
+            'مسابقة': 'يمكنك المشاركة في مسابقاتنا من خلال شراء أي منتج ومشاركة الصورة على وسائل التواصل.',
+            'حجز': 'يمكنك الحجز من خلال صفحة "احجز قاتك" واختيار النوع المناسب لك.',
+            'شكرا': 'العفو! نحن هنا لخدمتك. هل تحتاج أي مساعدة أخرى؟',
+            'اتصال': 'يمكنك الاتصال بنا على الرقم: 775333873',
+            'موقع': 'نحن موجودون في جميع أنحاء المملكة، مع خدمة توصيل لجميع المدن.'
+        };
+
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            assistantMessages.appendChild(messageDiv);
+            assistantMessages.scrollTop = assistantMessages.scrollHeight;
+        }
+
+        function getResponse(question) {
+            question = question.toLowerCase();
+            for (const [key, response] of Object.entries(responses)) {
+                if (question.includes(key)) {
+                    return response;
+                }
+            }
+            return 'شكراً لسؤالك! يمكنني مساعدتك في معلومات عن أنواع القات (التوعري، الهروبي، العاطفي، السهمي)، الأسعار، التوصيل، والمسابقات. هل لديك سؤال محدد؟';
+        }
+
+        sendAssistant.addEventListener('click', () => {
+            const text = assistantInput.value.trim();
+            if (text) {
+                addMessage(text, true);
+                assistantInput.value = '';
+                
+                setTimeout(() => {
+                    const response = getResponse(text);
+                    addMessage(response, false);
+                }, 1000);
+            }
+        });
+
+        assistantInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendAssistant.click();
+            }
+        });
+
+        // الدردشة مع الإدارة
+        const adminMessageInput = document.getElementById('adminMessageInput');
+        const sendAdminMessage = document.getElementById('sendAdminMessage');
+        const adminChatMessages = document.getElementById('adminChatMessages');
+
+        function addAdminMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'sent' : 'received'}`;
+            
+            const messageContent = document.createElement('div');
+            messageContent.textContent = text;
+            
+            const messageTime = document.createElement('div');
+            messageTime.className = 'message-time';
+            const now = new Date();
+            messageTime.textContent = now.toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'});
+            
+            messageDiv.appendChild(messageContent);
+            messageDiv.appendChild(messageTime);
+            adminChatMessages.appendChild(messageDiv);
+            
+            adminChatMessages.scrollTop = adminChatMessages.scrollHeight;
+        }
+
+        sendAdminMessage.addEventListener('click', () => {
+            const text = adminMessageInput.value.trim();
+            if (text) {
+                addAdminMessage(text, true);
+                adminMessageInput.value = '';
+                
+                setTimeout(() => {
+                    const responses = [
+                        "شكراً لتواصلكم مع إدارة الوكالة",
+                        "سنقوم بالرد على استفسارك في أقرب وقت",
+                        "يمكنك الاتصال بنا مباشرة على الرقم 775333873",
+                        "نقدر اهتمامك بمنتجاتنا وسنوافيكم بالرد قريباً"
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addAdminMessage(randomResponse, false);
+                }, 1000);
+            }
+        });
+
+        adminMessageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendAdminMessage.click();
+            }
+        });
+
+        // إرسال نموذج الحجز إلى واتساب
+        document.getElementById('bookBtn').addEventListener('click', function() {
+            const form = document.getElementById('bookingForm');
+            const qatType = form.querySelector('input[name="qat-type"]:checked').nextElementSibling.textContent;
+            
+            let message = "طلب حجز قات جديد:%0A";
+            message += "الاسم: " + form.querySelector('input[type="text"]').value + "%0A";
+            message += "رقم الهاتف: " + form.querySelector('input[type="tel"]').value + "%0A";
+            message += "المحافظة: " + form.querySelectorAll('input[type="text"]')[2].value + "%0A";
+            message += "المدينة: " + form.querySelectorAll('input[type="text"]')[3].value + "%0A";
+            message += "نوع القات: " + qatType + "%0A";
+            message += "طريقة الدفع: " + (form.querySelector('#cash').checked ? "نقدي عند التسليم" : "محفظة إلكترونية") + "%0A";
+            message += "قيمة القات: " + form.querySelector('input[type="number"]').value + "%0A";
+            message += "ملاحظات: " + form.querySelector('textarea').value;
+            
+            window.open(`https://wa.me/775333873?text=${message}`, '_blank');
+        });
+
+        // إرسال نموذج التواصل إلى واتساب
+        document.getElementById('contactBtn').addEventListener('click', function() {
+            const form = document.getElementById('contactForm');
+            
+            let message = "رسالة تواصل جديدة:%0A";
+            message += "الاسم: " + form.querySelector('input[type="text"]').value + "%0A";
+            message += "رقم الهاتف: " + form.querySelector('input[type="tel"]').value + "%0A";
+            message += "المحافظة: " + form.querySelectorAll('input[type="text"]')[2].value + "%0A";
+            message += "المدينة: " + form.querySelectorAll('input[type="text"]')[3].value + "%0A";
+            message += "العنوان: " + form.querySelectorAll('input[type="text"]')[4].value + "%0A";
+            message += "الرسالة: " + form.querySelector('textarea').value;
+            
+            window.open(`https://wa.me/775333873?text=${message}`, '_blank');
+        });
+    </script>
+</body>
+</html>
